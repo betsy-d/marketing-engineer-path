@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The Build — Marketing Engineer Path</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#16140f;
+    --paper:#f3efe6;
+    --paper-2:#eae4d6;
+    --card:#fbf9f3;
+    --line:#d8d0bf;
+    --brass:#9a7b3f;
+    --brass-lt:#c4a55f;
+    --rose:#7c3b46;
+    --teal:#2f6d6a;
+    --mut:#7b7361;
+    --ok:#3f7d54;
+    --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 34px -22px rgba(22,20,15,.5);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.55;
+  }
+  ::selection{background:var(--brass-lt);color:#16140f}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px 120px}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:64px 0 30px;border-bottom:1px solid var(--line);margin-bottom:14px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--brass);margin:0 0 18px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:600;font-size:clamp(38px,6vw,68px);
+    line-height:1.02;letter-spacing:-.015em;margin:0 0 10px;
+  }
+  h1 em{font-style:italic;color:var(--rose);font-weight:400}
+  .sub{font-size:16px;color:var(--mut);max-width:60ch;margin:0}
+  .sub b{color:var(--ink);font-weight:500}
+
+  /* ---------- OVERALL PROGRESS ---------- */
+  .topstat{
+    display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;
+    margin:30px 0 4px;
+  }
+  .bigpct{font-family:'Fraunces',serif;font-size:clamp(46px,9vw,86px);line-height:.85;font-weight:600}
+  .bigpct span{font-size:.4em;color:var(--mut);font-family:'Space Grotesk';font-weight:400}
+  .topmeta{text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut);line-height:1.9}
+  .topmeta b{color:var(--ink)}
+  .track{height:10px;background:var(--paper-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:14px}
+  .track > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--brass-lt));transition:width .6s cubic-bezier(.2,.7,.2,1)}
+
+  /* phase rail */
+  .rail{display:flex;gap:6px;margin:26px 0 6px;flex-wrap:wrap}
+  .rail button{
+    flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;
+    font-family:inherit;color:var(--ink);transition:.18s;position:relative;
+  }
+  .rail button:hover{border-color:var(--brass-lt);transform:translateY(-1px)}
+  .rail button.on{border-color:var(--brass);box-shadow:var(--shadow);background:#fff}
+  .rail .pn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase}
+  .rail .pt{font-weight:500;font-size:13.5px;margin-top:3px}
+  .rail .pp{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut);margin-top:6px}
+  .rail .minibar{height:4px;background:var(--paper-2);border-radius:4px;margin-top:7px;overflow:hidden}
+  .rail .minibar > i{display:block;height:100%;width:0;background:var(--teal);transition:width .5s}
+
+  /* ---------- PHASE ---------- */
+  .phase{display:none;animation:fade .35s ease}
+  .phase.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .phead{margin:34px 0 6px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .phead .tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase}
+  .phead h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,40px);margin:0;letter-spacing:-.01em}
+  .pgoal{color:var(--mut);font-size:15px;max-width:70ch;margin:2px 0 4px}
+  .pgoal .proj{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;color:var(--teal);margin-left:2px}
+
+  /* milestone gate */
+  .gate{
+    background:linear-gradient(180deg,#fbf7ec,#f7f0df);border:1px solid var(--brass-lt);
+    border-left:4px solid var(--brass);border-radius:12px;padding:14px 18px;margin:18px 0 10px;
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .gate .ic{font-family:'Fraunces',serif;font-size:22px;color:var(--brass);line-height:1.2}
+  .gate .gt{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:3px}
+  .gate .gd{font-size:14.5px}
+  .gate .gd b{font-weight:600}
+
+  /* module card */
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:var(--shadow)}
+  .mhead{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;user-select:none}
+  .mhead:hover{background:#fff}
+  .mnum{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--brass);min-width:30px}
+  .mtitle{flex:1}
+  .mtitle .mt{font-weight:600;font-size:16px;letter-spacing:-.01em}
+  .mtitle .ms{font-size:12.5px;color:var(--mut);font-family:'JetBrains Mono',monospace;margin-top:2px}
+  .mright{display:flex;align-items:center;gap:12px}
+  .mcount{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut)}
+  .ring{--p:0;width:34px;height:34px;border-radius:50%;
+    background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--paper-2) 0);
+    display:grid;place-items:center;flex:none}
+  .ring::after{content:"";width:24px;height:24px;border-radius:50%;background:var(--card)}
+  .ring.done{background:var(--ok)}
+  .ring.done::after{content:"✓";background:var(--ok);color:#fff;font-size:14px;display:grid;place-items:center}
+  .chev{transition:.25s;color:var(--mut);font-size:13px}
+  .mod.open .chev{transform:rotate(90deg)}
+
+  .mbody{display:none;padding:2px 18px 18px 62px;border-top:1px solid var(--line)}
+  .mod.open .mbody{display:block;animation:fade .25s}
+  .mwhy{font-size:13.5px;color:var(--mut);font-style:italic;margin:12px 0 14px;padding-left:12px;border-left:2px solid var(--brass-lt)}
+
+  /* task */
+  .task{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+  .task:last-child{border-bottom:0}
+  .cb{appearance:none;width:19px;height:19px;border:1.6px solid var(--brass);border-radius:5px;cursor:pointer;flex:none;margin-top:2px;transition:.15s;position:relative;background:#fff}
+  .cb:hover{border-color:var(--rose)}
+  .cb:checked{background:var(--ok);border-color:var(--ok)}
+  .cb:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px}
+  .tlabel{font-size:14.5px;flex:1}
+  .tlabel.done{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--brass-lt)}
+  .tk{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);background:var(--paper-2);border-radius:5px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+
+  /* saved answer note under a completed task */
+  .tnote{margin:4px 0 2px 31px;background:#fbf7ec;border:1px solid var(--brass-lt);border-left:3px solid var(--brass);border-radius:9px;padding:11px 14px;font-size:13px;line-height:1.6;color:#43381f;white-space:pre-wrap}
+  .tnote .tnh{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
+
+  /* translation note */
+  .xnote{margin-top:14px;background:#16140f;border-radius:10px;padding:13px 15px;color:#e9e2d2;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7}
+  .xnote .xh{color:var(--brass-lt);letter-spacing:.18em;font-size:10px;text-transform:uppercase;display:block;margin-bottom:6px}
+  .xnote code{color:#f0c987}
+
+  /* resource links */
+  .res{margin-top:14px}
+  .res .rh{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+  .res a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink);font-size:13.5px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;transition:.15s;background:var(--paper)}
+  .res a:hover{border-color:var(--teal);background:#fff;transform:translateX(2px)}
+  .res .rtype{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--teal);border-radius:4px;padding:1px 6px;flex:none}
+  .res a:nth-child(odd) .rtype{background:var(--brass)}
+
+  /* deeper-rabbit-hole block */
+  .deep{margin-top:14px;background:repeating-linear-gradient(135deg,#f3eee2,#f3eee2 10px,#efe9da 10px,#efe9da 20px);border:1px dashed var(--brass);border-radius:10px;padding:13px 16px}
+  .deep .dh{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:var(--brass);margin-bottom:9px;font-weight:500}
+  .deep ul{margin:0;padding-left:18px}
+  .deep li{font-size:13px;color:#5c5340;line-height:1.55;margin-bottom:5px}
+
+  /* per-module notes */
+  .mynotes{margin-top:16px}
+  .mynotes .mnh{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+  .mynotes-ta{width:100%;min-height:70px;font-family:inherit;font-size:14px;line-height:1.6;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 13px;resize:vertical}
+  .mynotes-ta:focus{outline:2px solid var(--brass-lt);outline-offset:1px;border-color:var(--brass)}
+
+  /* ---------- JOURNAL ---------- */
+  .journal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0;box-shadow:var(--shadow)}
+  .journal h3{font-family:'Fraunces',serif;font-weight:600;font-size:24px;margin:0 0 4px}
+  .journal p.jd{color:var(--mut);font-size:14px;margin:0 0 16px;max-width:64ch}
+  .jform{display:grid;gap:10px}
+  .jform input,.jform textarea{
+    font-family:inherit;font-size:14px;background:var(--paper);border:1px solid var(--line);
+    border-radius:9px;padding:11px 13px;color:var(--ink);resize:vertical;width:100%;
+  }
+  .jform input:focus,.jform textarea:focus{outline:2px solid var(--brass-lt);outline-offset:1px;border-color:var(--brass)}
+  .jform textarea{min-height:78px}
+  .jbtn{justify-self:start;background:var(--ink);color:var(--paper);border:0;border-radius:9px;padding:11px 22px;font-family:inherit;font-weight:500;cursor:pointer;font-size:14px;transition:.15s}
+  .jbtn:hover{background:var(--rose)}
+  .jlist{margin-top:18px;display:grid;gap:12px}
+  .jentry{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:9px;padding:13px 15px;position:relative}
+  .jentry .jt{font-weight:600;font-size:14.5px;margin-bottom:5px}
+  .jentry .jx{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#42493f;background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 11px;margin-top:7px;line-height:1.65;white-space:pre-wrap}
+  .jentry .jmeta{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--mut);margin-top:8px}
+  .jdel{position:absolute;top:11px;right:12px;background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px;font-family:'JetBrains Mono',monospace}
+  .jdel:hover{color:var(--rose)}
+  .jempty{color:var(--mut);font-size:13.5px;font-style:italic;padding:8px 0}
+
+  /* footer controls */
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+  .controls .note{font-size:12.5px;color:var(--mut);flex:1;min-width:240px}
+  .ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 15px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut);cursor:pointer;transition:.15s}
+  .ghost:hover{border-color:var(--rose);color:var(--rose)}
+
+  @media(max-width:620px){
+    .topstat{grid-template-columns:1fr}.topmeta{text-align:left}
+    .mbody{padding-left:18px}
+    header.hero{padding:44px 0 24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Marketing × Engineering · Personal Curriculum</p>
+    <h1>The <em>Build.</em></h1>
+    <p class="sub">A multi-phase path from <b>fluent AI user</b> to someone who has <b>architected and built a real agentic system</b> — and can direct an engineer as a peer. ~16–20 weeks at 20 hrs/week, plus a parallel martech track (GA4, GTM, Looker Studio). Every skill ships against a real project; the capstone is a multi-agent MMC system you'd actually run. Nothing is theoretical.</p>
+
+    <div class="topstat">
+      <div>
+        <div class="bigpct" id="bigpct">0<span>%</span></div>
+        <div class="track"><i id="bigbar"></i></div>
+      </div>
+      <div class="topmeta" id="topmeta">
+        <div><b id="tdone">0</b> / <b id="ttotal">0</b> tasks</div>
+        <div><b id="mdone">0</b> / <b id="mtotal">0</b> modules</div>
+        <div>Phase <b id="phdone">0</b> / <b id="phtotal">6</b> complete</div>
+      </div>
+    </div>
+
+    <div class="rail" id="rail"></div>
+  </header>
+
+  <main id="main"></main>
+
+  <!-- TRANSLATION JOURNAL -->
+  <section class="journal" id="journal">
+    <h3>Translation Journal</h3>
+    <p class="jd">The core of the side-by-side method. Every time you build something in no-code, log it here in plain language: what you built, and what it would be in code. This is your study tool, your interview ammo, and — cleaned up — a portfolio artifact proving you understand the layer beneath the tool.</p>
+    <div class="jform">
+      <input id="j-title" type="text" placeholder="What did you build? (e.g. 'Abandoned-cart trigger in n8n for Morris Works')"/>
+      <textarea id="j-note" placeholder="What is this underneath, in code terms? (e.g. 'The trigger node is a webhook listener. The HTTP node is a POST to the Anthropic API with headers + a JSON body. The filter is an if-statement on the response.')"></textarea>
+      <button class="jbtn" id="j-add">Log entry</button>
+    </div>
+    <div class="jlist" id="jlist"></div>
+  </section>
+
+  <div class="controls">
+    <span class="note">Progress saves automatically in this browser. On the hosted site, signing into the same browser profile carries it across your devices. Use <b>Save snapshot</b> before switching machines or clearing anything — <b>Load snapshot</b> restores it.</span>
+    <button class="ghost" id="snapshot">Save snapshot</button>
+    <button class="ghost" id="loadsnap">Load snapshot</button>
+    <button class="ghost" id="export">Export as text</button>
+    <button class="ghost" id="reset">Reset all</button>
+    <input type="file" id="snapfile" accept="application/json" style="display:none"/>
+  </div>
+
+</div>
+
+<script>
+/* ============ CURRICULUM DATA ============ */
+const PHASES = [
+{
+  id:"p0", n:"Phase 00", t:"Foundations & Vocabulary", weeks:"Weeks 1–2",
+  goal:"The missing floor. No building yet — just the map and the words, so the rest of the curriculum stops reading like jargon. By the end you can read any module without hitting a term you don't own, and you can already sketch the anatomy of an agent on a napkin.",
+  proj:"Concepts",
+  gate:{t:"Milestone gate", d:"You can explain, in your own words, what a <b>file system, repo, commit, and API</b> are — and draw the <b>anatomy of an agent</b> (prompt · context · skill · tool · artifact · the loop) with a one-line code translation for each. No building required to pass."},
+  mods:[
+    {t:"Mental model & positioning: what a Marketing Engineer is", s:"~2 hrs · orientation · DONE",
+     why:"Before any tooling, lock the framing you'll use in every interview and pitch: you own the marketing-judgment layer engineers can't fake, and you're adding the build layer on top. (Completed in session — answers saved below.)",
+     tasks:[
+       {x:"Write your own one-paragraph definition of the role",
+        note:"MY DEFINITION: A marketing engineer is an expert in marketing who can create and build the system for its departmental function — now including AI. More than using AI tools, they develop a full agentic system to assist their and their department's function, while delivering marketing deliverables, with that system backing up the automation and creating a seamless flow.\n\nSHARPENING TO ADD: lead with consequence, not just capability — the system lets the function operate beyond what it otherwise could (the business case a hiring manager actually buys)."},
+       {x:"List the 4 'rungs' and honestly mark where you are today",
+        note:"RUNG AUDIT:\n1. Marketing stack & data infrastructure — MID. Use CRMs, tag via Shopify's toggle-on API; never built a GA4 dashboard or set up GTM by hand. (→ short rung-1 proof to be added: build one of each, once.)\n2. Automation & AI-native campaigns — EMERGING BUILDER. Claude Projects + Cowork + a Claude Code custom-Monday board; but separate automations, not one agentic system, not yet powered by content/actions. (→ this is the Phase 3–4 target; the Claude Code platform = head start.)\n3. Full-funnel analytics & visibility — STRONG (home turf). Director-level funnel work, strategy, competitor analysis.\n4. Scalable experimentation — STRONG, tied to analytics. Strategy-heavy, confident.\n\nTakeaway: strength (rungs 3–4, slow/expensive judgment) and gap (rungs 1–2, faster/mechanical) are cleanly separated. Right direction: add the learnable layer onto the hard-won one."},
+       {x:"Lock your one-line positioning",
+        note:"✦ LOCKED POSITIONING LINE:\n\"I'm a marketer who builds the AI-native systems to deliver the strategy I set — funnel thinking and agentic infrastructure together, so the function operates beyond what it otherwise could.\"\n\nWhy it works: marketer FIRST (identity), builder second (the rare twist). No team/headcount comparison — the function competes against its own baseline. Use full version as default; for a CV summary cut to '…deliver the strategy I set.' Becomes the spine of the Phase 5 talking-points sheet."},
+     ]},
+    {t:"How software is organised: files, folders, the system underneath", s:"~3 hrs · orientation",
+     why:"Every later concept (repo, commit, artifact) is just a thing that lives in a file system. Own this and the rest has somewhere to attach.",
+     tasks:[
+       {x:"Learn what a file system, path, and directory actually are"},
+       {x:"Understand plain-text vs binary files (why code/prompts are just text)"},
+       {x:"Learn what 'the terminal' is and why engineers use it (you'll barely touch it)"},
+       {x:"Write your own plain-English definition of each term"},
+     ],
+     res:[{t:"video",l:"Crash Course: How computers & files work",u:"https://www.youtube.com/watch?v=vLnPwxZdW4Y"},{t:"article",l:"MDN: What is a file path / file system",u:"https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_are_URLs"}],
+     deep:["File permissions and the Unix model (read/write/execute) — matters once you deploy anything","The terminal/shell as a power tool — bash basics, even if you rarely use it","Text encoding (UTF-8) and why files occasionally show garbled characters"],
+     xnote:"A <code>path</code> like <code>/prompts/morris-voice.md</code> is just an address — folder, subfolder, file. Same idea as a URL. When code 'opens a file,' it's following that address."},
+    {t:"What a repo, commit, and version control really are", s:"~2.5 hrs · core concept", k:"GitHub",
+     why:"You said you don't know what a repo even is. This module fixes exactly that — conceptually, before you touch Git in Phase 1.",
+     tasks:[
+       {x:"Learn: a repo = a tracked folder with a full history of changes"},
+       {x:"Learn: a commit = a saved snapshot + a message describing the change"},
+       {x:"Understand why this matters for AI assets (undo, audit, collaborate)"},
+       {x:"Find one real public repo online and just read its structure"},
+     ],
+     res:[{t:"docs",l:"GitHub: About repositories (official)",u:"https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"},{t:"video",l:"Git & GitHub for beginners — concept first",u:"https://www.youtube.com/watch?v=RGOj5yH7evk"}],
+     deep:["Branching strategies (main/feature branches, why teams use them)","Merge conflicts and how they're resolved — inevitable in collaboration","Pull requests and code review as a workflow, not just a button"],
+     xnote:"Think Google Docs version history, but for any folder of files, and you choose when each snapshot is taken (that's a <code>commit</code>) and label it."},
+    {t:"What an API is, in plain terms", s:"~2.5 hrs · core concept", k:"API",
+     why:"APIs are how your future agents will talk to Claude, Klaviyo, Shopify, email. Demystify this one word and most 'integration' fear dissolves.",
+     tasks:[
+       {x:"Learn: an API is how two software systems send requests + get answers"},
+       {x:"Understand request vs response, and what an 'endpoint' is"},
+       {x:"Learn what an API key is and why it's a secret (never commit one)"},
+       {x:"Map it to something you know: 'tagging into Shopify' WAS using an API"},
+     ],
+     res:[{t:"video",l:"What is an API? — plain-English explainer",u:"https://www.youtube.com/watch?v=s7wmiS2mSXY"},{t:"article",l:"MDN: An overview of HTTP",u:"https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"},{t:"docs",l:"Claude API overview (official)",u:"https://docs.anthropic.com/en/api/overview"}],
+     deep:["REST principles and HTTP methods (GET/POST/PUT/DELETE) in depth","Rate limits, retries, and backoff — what breaks at scale","Webhooks (APIs that call YOU) vs polling — event-driven design"],
+     xnote:"An API call = a structured request to a URL (the <code>endpoint</code>) with some data, that returns a structured answer (usually <code>JSON</code>). Like ordering from a menu: you send the order, the kitchen sends food back."},
+    {t:"Anatomy of an AI agent — the whole vocabulary", s:"~4 hrs · the keystone", k:"keystone",
+     why:"This is THE module you were missing. Every fuzzy word — prompt, context, skill, tool, artifact, agent — gets pinned down and related to the others. After this, the agent-building phases make sense.",
+     tasks:[
+       {x:"PROMPT — the instruction you give the model for one task"},
+       {x:"CONTEXT — the background you feed it so it knows your world"},
+       {x:"SKILL — a reusable instruction-file the agent loads when relevant"},
+       {x:"TOOL — a function the agent can CALL to DO something (send, fetch, post)"},
+       {x:"ARTIFACT — a file/output the agent produces"},
+       {x:"AGENT — the loop that ties it together: read → reason → act → repeat"},
+       {x:"Draw the whole thing as one diagram, in your own hand"},
+     ],
+     res:[{t:"must-read",l:"Anthropic: Building Effective Agents (the canonical read)",u:"https://www.anthropic.com/research/building-effective-agents"},{t:"docs",l:"Anthropic: Agent Skills overview",u:"https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/overview"},{t:"docs",l:"Tool use (function calling) — official guide",u:"https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview"}],
+     deep:["Model Context Protocol (MCP) — the emerging standard for connecting tools","The difference between workflows and agents (and when each wins)","Agent design patterns: prompt chaining, routing, evaluator-optimizer"],
+     xnote:"A <code>tool</code> is the big one: it's a function with a described input/output the model is allowed to call. 'Send email' tool = a function <code>send_email(to, subject, body)</code> the agent decides when to invoke. The model picks; the tool acts."},
+    {t:"Direct-the-engineer primer: speaking the language", s:"~1.5 hrs · fluency seed",
+     why:"First of the woven engineer-fluency notes. You can't direct someone if you can't name the parts. This locks the shared vocabulary.",
+     tasks:[
+       {x:"Make a one-page glossary in your own words (your reference forever)"},
+       {x:"For each term, note 'what I'd ask an engineer about this'"},
+       {x:"Test it: explain 'how an agent uses a tool' out loud in 60 seconds"},
+     ]},
+  ]
+},
+{
+  id:"p1", n:"Phase 01", t:"Files & Version Control", weeks:"Weeks 3–4",
+  goal:"Now that you know what they ARE, use them. Get hands-on with Git/GitHub and turn your scattered AI assets into versioned, documented infrastructure. Convert from 'AI user' to someone whose assets are a maintained product.",
+  proj:"Morris Works",
+  gate:{t:"Milestone gate", d:"A <b>public GitHub repo</b> holding a structured, documented prompt + skill + context library for one real client — committed by you, explainable by you."},
+  mods:[
+    {t:"Git & GitHub, hands-on (no fear, no terminal)", s:"~4 hrs · core skill", k:"GitHub Desktop",
+     why:"'GitHub-managed' is in these job posts verbatim. You need just enough to manage a repo — and you already know conceptually what one is from Phase 0.",
+     tasks:[
+       {x:"Create a GitHub account + install GitHub Desktop"},
+       {x:"Make your first repo, commit, and push a README"},
+       {x:"Practice the 4 verbs hands-on: commit, push, branch, pull"},
+       {x:"Edit a file, commit the change, view the history/diff"},
+     ],
+     res:[{t:"docs",l:"GitHub Desktop: getting started (official)",u:"https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop"},{t:"docs",l:"Create your first repo with GitHub Desktop",u:"https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop"},{t:"tutorial",l:"Codecademy: Git & GitHub Desktop basics",u:"https://www.codecademy.com/article/what-is-git-and-github-desktop"}],
+     deep:[".gitignore and keeping secrets/keys out of repos (critical habit)","GitHub Actions — automation that runs on commit (CI/CD seed)","README and documentation conventions that make repos legible"],
+     xnote:"GitHub Desktop is a GUI over the same commands an engineer types. 'Commit to main' button = <code>git commit</code> then <code>git push</code>. You're doing real version control, just not via the terminal."},
+    {t:"Structure AI assets as versioned files", s:"~4 hrs · build", k:"Morris Works",
+     why:"The rung-1→2 move: stop keeping prompts in your head, start treating them as maintained, versioned files.",
+     tasks:[
+       {x:"Audit every prompt/instruction you use for Morris Works email"},
+       {x:"Structure them as files: /prompts, /context, /skills"},
+       {x:"Write a context file: brand voice + rules (no GBP outward, etc.)"},
+       {x:"Document each: what it does, when to use it"},
+       {x:"Commit it all with a clear README", k:"GitHub"},
+     ]},
+    {t:"Polish the repo into proof + engineer note", s:"~2 hrs · portfolio + fluency",
+     why:"Your first portfolio object — and a checkpoint on directing: a clean repo is what you'd hand an engineer to start from.",
+     tasks:[
+       {x:"Write a README framing it as a 'marketing AI cortex'"},
+       {x:"Add a 'why versioned' note a non-technical manager would get"},
+       {x:"Make the repo public; save the link to reuse"},
+       {x:"Engineer note: write how you'd explain this repo's structure to a dev"},
+     ]},
+  ]
+},
+{
+  id:"p1b", n:"Phase 1·5", t:"Marketing Stack & Data Infrastructure", weeks:"Parallel track · ~2–3 weeks",
+  goal:"The other half of rung 1 — the hands-on martech you've directed but not built yourself: GA4 dashboards, GTM tagging, and Looker Studio data viz. This runs ALONGSIDE the agent track, not before it — perfect for low-access days. Goal isn't to take this work back permanently; it's to have built one of each ONCE so 'I've done this end to end' is true, and outsourcing becomes a choice, not a tell.",
+  proj:"Second Show",
+  gate:{t:"Milestone gate", d:"You've built, with your own hands: <b>one GA4 dashboard (Explorations)</b>, <b>one GTM container with a working event tag</b>, and <b>one Looker Studio report</b> — against a real property (Second Show is ideal). You can explain how data flows GTM → GA4 → Looker."},
+  mods:[
+    {t:"The modern marketing data stack (how it fits together)", s:"~2 hrs · orientation",
+     why:"Before clicking around, see the whole pipeline: GTM collects events → GA4 stores & reports → Looker Studio visualises. Most confusion comes from not knowing which tool does what.",
+     tasks:[
+       {x:"Learn the 3-layer flow: GTM (collect) → GA4 (store/report) → Looker (visualise)"},
+       {x:"Understand: GA4 killed classic dashboards — now it's Reports + Explorations"},
+       {x:"Know where Shopify's built-in tagging fits (and its limits)"},
+       {x:"Sketch the data flow for Second Show specifically"},
+     ],
+     res:[{t:"video",l:"MeasureSchool: GTM + GA4 + Looker, how they connect",u:"https://www.youtube.com/measureschool"},{t:"article",l:"How data flows GTM → GA4 → Looker (walkthrough)",u:"https://blog.dataddo.com/how-to-collect-data-from-your-app-or-site-and-see-it-in-looker-studio"}],
+     deep:["Server-side tagging (GTM server containers) — privacy + accuracy","BigQuery as the warehouse behind GA4 for raw event data","Customer Data Platforms (CDPs) — where this stack goes at enterprise scale"]},
+    {t:"GA4 hands-on: build a dashboard yourself", s:"~5 hrs · build · the gap-closer", k:"Second Show",
+     why:"You've read GA4 dashboards for years and made decisions off them — now build one from scratch so the muscle is yours, not borrowed from a team.",
+     tasks:[
+       {x:"Set up (or open) a GA4 property for Second Show"},
+       {x:"Customise a standard Report in the Library (add dimensions/metrics)"},
+       {x:"Build a custom Exploration from blank (free-form + funnel)"},
+       {x:"Create a real shopping/checkout funnel exploration"},
+       {x:"Export it and note what decisions it would drive"},
+     ],
+     res:[{t:"docs",l:"Google: GA4 Explorations (official help)",u:"https://support.google.com/analytics/answer/7579450"},{t:"tutorial",l:"MeasureSchool: build GA4 dashboards step by step",u:"https://measureschool.com/how-to-build-google-analytics-4-dashboards/"},{t:"course",l:"Google Analytics Academy (free, official)",u:"https://analytics.google.com/analytics/academy/"}],
+     deep:["Custom dimensions & metrics for business-specific tracking","Audiences & segments for cohort analysis","Attribution models in GA4 — how conversions get credited","Data sampling and thresholds — why numbers sometimes shift"]},
+    {t:"GTM hands-on: tag something yourself", s:"~5 hrs · build", k:"Second Show",
+     why:"Tagging via Shopify's toggle is using an API someone built. Setting up GTM yourself teaches the tags/triggers/variables model — the real control layer, and a credible skill on paper.",
+     tasks:[
+       {x:"Create a GTM account + container; install it (or via Shopify)"},
+       {x:"Learn the 3 GTM concepts: tags, triggers, variables"},
+       {x:"Build one GA4 event tag fired by a real trigger (e.g. a click)"},
+       {x:"Use Preview/Tag Assistant to verify it fires correctly"},
+       {x:"Confirm the event lands in GA4"},
+     ],
+     res:[{t:"docs",l:"Google Tag Manager Help Center (official)",u:"https://support.google.com/tagmanager"},{t:"tutorial",l:"Set up a GA4 event with GTM (step by step)",u:"https://www.kodalogic.com/blog/set-up-ga4-custom-events-with-google-tag-manager"},{t:"course",l:"MeasureSchool GTM beginner course",u:"https://measureschool.com/courses/"}],
+     xnote:"A GTM <code>trigger</code> is a conditional (an <code>if</code>: 'if button clicked'), a <code>tag</code> is the action (send event to GA4), a <code>variable</code> is a stored value. Same logic as your agent's tools — condition → action.",
+     deep:["The dataLayer — how custom data gets passed to tags","Consent mode & privacy-compliant tagging (GDPR/cookies)","Server-side GTM for first-party data accuracy"]},
+    {t:"Looker Studio: turn data into a real report", s:"~5 hrs · build · data viz", k:"Second Show",
+     why:"This is the data-viz skill you specifically flagged outsourcing. Looker Studio is THE custom-dashboard tool — build one shareable report and the gap is closed.",
+     tasks:[
+       {x:"Connect your GA4 property to Looker Studio"},
+       {x:"Build a report: scorecards, time series, a funnel chart"},
+       {x:"Add a date filter and one interactive control"},
+       {x:"Style it on-brand (Second Show palette) and make it shareable"},
+       {x:"Write the 2-sentence 'what this tells us' for each chart"},
+     ],
+     res:[{t:"docs",l:"Looker Studio Help (official)",u:"https://support.google.com/looker-studio"},{t:"tool",l:"Looker Studio (start here)",u:"https://lookerstudio.google.com/"},{t:"course",l:"MeasureSchool Looker Studio course",u:"https://measureschool.com/courses/"}],
+     deep:["Blended data sources (combine GA4 + Ads + Sheets in one report)","Calculated fields for custom metrics","Report templates you can reuse across clients (an MMC asset)","Data viz principles — choosing the right chart for the question"]},
+    {t:"Other martech you've directed but not driven", s:"~3 hrs · breadth · optional", k:"breadth",
+     why:"Quick literacy pass on tools you've overseen via a team/agency, so you can speak to them first-hand. Pick what's relevant — this is breadth, not depth.",
+     tasks:[
+       {x:"Meta Ads Manager: build (don't launch) one campaign to see the structure"},
+       {x:"Google Ads: walk the campaign builder once for the same reason"},
+       {x:"Klaviyo: build one flow + one segment yourself (ties to Morris Works)"},
+       {x:"Note for each: what you'd now confidently say in an interview"},
+     ],
+     res:[{t:"docs",l:"Meta Blueprint (free ads courses)",u:"https://www.facebookblueprint.com/"},{t:"docs",l:"Google Skillshop (free Ads courses)",u:"https://skillshop.withgoogle.com/"},{t:"docs",l:"Klaviyo Academy",u:"https://academy.klaviyo.com/"}],
+     deep:["UTM strategy & campaign tracking discipline across channels","Conversion tracking / pixels and how they tie back to GA4","Marketing attribution across the full multi-touch journey","CRM/CDP integration — where all this data converges"]},
+  ]
+},
+{
+  id:"p2", n:"Phase 02", t:"Light Code Foundations", weeks:"Weeks 5–8",
+  goal:"Enough code to read fluently and write the glue — never to become a Python developer. You learn each concept against a marketing task, with a small foundation first so you're never lost. The goal: build and modify agents, debug when they break, and understand what an engineer shows you.",
+  proj:"Mixed",
+  gate:{t:"Milestone gate", d:"You can <b>read a Python script and explain what each line does</b>, and <b>write a small script that calls the Anthropic API</b>, passes in a prompt, and prints the response. You can debug a basic error on your own."},
+  mods:[
+    {t:"Reading code before writing it", s:"~3 hrs · foundation",
+     why:"You don't need to write much, but you must READ fluently to direct an engineer and modify agents. Reading is the higher-leverage half.",
+     tasks:[
+       {x:"Set up a free environment (Replit or VS Code — no install pain)", k:"Replit"},
+       {x:"Learn to read: variables, strings, numbers, what '=' really does"},
+       {x:"Read 3 short scripts and narrate aloud what each line does"},
+       {x:"Run someone else's script and change one value to see what happens"},
+     ],
+     res:[{t:"tool",l:"Replit — code in the browser, zero setup",u:"https://replit.com/"},{t:"course",l:"Python for Everybody (free, beginner-friendly)",u:"https://www.py4e.com/"},{t:"docs",l:"Official Python beginner's guide",u:"https://wiki.python.org/moin/BeginnersGuide/NonProgrammers"}],
+     deep:["Type systems (why some languages are strict about variable types)","Reading other people's code on GitHub as a learning method","Pseudocode as a thinking tool before you write real code"],
+     xnote:"A <code>variable</code> is just a labelled box: <code>name = \"Bettina\"</code> stores the text under the label <code>name</code>. Everything else builds on this."},
+    {t:"The building blocks: functions, conditionals, loops", s:"~5 hrs · core", k:"Second Show",
+     why:"These are the exact concepts behind your no-code nodes — now in their native form. You already think this way from Cowork; this is the syntax for it.",
+     tasks:[
+       {x:"Functions: a named, reusable block — input → do thing → output"},
+       {x:"Conditionals: if/else (the 'filter node' you already know)"},
+       {x:"Loops: for/while (the 'loop over items' node)"},
+       {x:"Write one tiny function that takes a product name, returns a tagline"},
+       {x:"Log the no-code→code translation in your Journal", k:"Journal"},
+     ],
+     res:[{t:"course",l:"Python for Everybody — functions & logic chapters",u:"https://www.py4e.com/lessons"},{t:"video",l:"freeCodeCamp: Python full beginner course",u:"https://www.youtube.com/watch?v=rfscVS0vtbw"}],
+     deep:["Recursion (functions that call themselves) — elegant but advanced","Scope: why a variable inside a function isn't visible outside","List comprehensions — Python's compact way to loop"],
+     xnote:"A <code>function</code> def is the 'create a reusable step' you do in n8n, written out: <code>def make_tagline(product):</code> … <code>return tagline</code>. Calling it = dropping that node into a flow."},
+    {t:"Data structures: JSON, lists, dictionaries", s:"~4 hrs · core",
+     why:"Every API speaks JSON. Every agent passes structured data around. This is the format your whole system moves information in.",
+     tasks:[
+       {x:"Learn what JSON is (and that you've seen it in API responses)"},
+       {x:"Lists (ordered collections) and dictionaries (key→value)"},
+       {x:"Practice: pull one field out of a sample API response"},
+       {x:"Map it back: this dictionary = the 'fields' you map between nodes"},
+     ],
+     res:[{t:"article",l:"MDN: Working with JSON",u:"https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON"},{t:"docs",l:"Python: lists & dictionaries (official tutorial)",u:"https://docs.python.org/3/tutorial/datastructures.html"}],
+     deep:["Nested data structures (dicts inside lists inside dicts) — real API responses","Schemas and validation (Pydantic) — enforcing data shape","Parsing messy/malformed data defensively"],
+     xnote:"<code>{\"name\": \"Bettina\", \"role\": \"marketer\"}</code> is a dictionary AND valid JSON. Getting a value = <code>data[\"name\"]</code>. This is exactly the field-mapping you do in no-code, by hand."},
+    {t:"Your first real code: calling the Anthropic API", s:"~5 hrs · milestone build", k:"API",
+     why:"The keystone of Path B. Once you've called the API in actual code, you've crossed from 'understands agents' to 'builds agents.'",
+     tasks:[
+       {x:"Get an Anthropic API key with credits (ask Michael first)", k:"API key"},
+       {x:"Write a script that sends one prompt and prints the response"},
+       {x:"Pass a dynamic input in (a product name → a description back)"},
+       {x:"Parse the text out of the JSON response correctly"},
+       {x:"Break it on purpose, read the error, fix it (this IS the skill)"},
+       {x:"Log the win in your Journal", k:"Journal"},
+     ],
+     res:[{t:"docs",l:"Anthropic: Get started / quickstart (official)",u:"https://docs.anthropic.com/en/docs/get-started"},{t:"repo",l:"Official Anthropic Python SDK",u:"https://github.com/anthropics/anthropic-sdk-python"},{t:"course",l:"Anthropic Academy: build with the API",u:"https://www.anthropic.com/learn/build-with-claude"}],
+     deep:["Environment variables & .env files for storing keys safely","Streaming responses (token-by-token) for better UX","Token counting and cost management before you send"],
+     xnote:"This script is the same call your no-code HTTP node made — now you own every line. <code>response.content[0].text</code> is you reaching into the JSON to grab the answer."},
+    {t:"Debugging & reading errors without panic", s:"~3 hrs · survival skill",
+     why:"The single biggest confidence unlock. Engineers aren't people who don't hit errors — they're people who aren't scared of them.",
+     tasks:[
+       {x:"Learn to read a traceback top-to-bottom (where + what)"},
+       {x:"Practice the loop: read error → form a guess → test → repeat"},
+       {x:"Learn to paste an error to Claude and ask the right question"},
+       {x:"Engineer note: how to report a bug to a dev usefully"},
+     ],
+     res:[{t:"article",l:"Python: understanding tracebacks (official)",u:"https://docs.python.org/3/tutorial/errors.html"},{t:"video",l:"How to read Python error messages",u:"https://www.youtube.com/watch?v=Bm7Tu1mwUTA"}],
+     deep:["Logging (vs print) for understanding what ran","try/except error handling as a design choice","Using a debugger to step through code line by line"]},
+  ]
+},
+{
+  id:"p3", n:"Phase 03", t:"Agent Architecture Deep-Dive", weeks:"Weeks 9–12",
+  goal:"The depth you said was missing. Stop using agents, start understanding how they're CONSTRUCTED — the loop, tool-calling, memory, retrieval, and single vs multi-agent design. Concepts plus a small hands-on proof of each, so you've FELT every piece before the flagship build.",
+  proj:"Mixed",
+  gate:{t:"Milestone gate", d:"You can architect an agent on paper — choose its tools, design its loop, decide what it remembers, and say when you'd use one agent vs several — and you've built a <b>small working single-agent prototype with one real tool</b>."},
+  mods:[
+    {t:"The agent loop, built for real", s:"~5 hrs · core", k:"build",
+     why:"You sketched this in Phase 0; now you build it. An agent is a loop: it reasons, decides to act, calls a tool, reads the result, continues.",
+     tasks:[
+       {x:"Trace the loop: perceive → reason → act → observe → repeat"},
+       {x:"Build a minimal loop that calls Claude, takes its answer, acts on it"},
+       {x:"Add a stopping condition (when is the task 'done'?)"},
+       {x:"Watch it run step by step and narrate each pass"},
+     ],
+     res:[{t:"must-read",l:"Anthropic: Building Effective Agents",u:"https://www.anthropic.com/research/building-effective-agents"},{t:"resource",l:"Anthropic: building effective agents (hub + examples)",u:"https://resources.anthropic.com/building-effective-ai-agents"}],
+     deep:["Reasoning patterns (ReAct, plan-and-execute) under the hood","Stopping conditions and runaway-loop guards","The Claude Agent SDK for building loops without reinventing them"],
+     xnote:"The 'agent' isn't magic — it's a <code>while</code> loop that keeps calling the model and executing the tools the model asks for, until a done-condition is met."},
+    {t:"Tool-calling: how an agent DOES things", s:"~6 hrs · the crux", k:"crux",
+     why:"This is the heart of agentic systems and the thing you specifically named not knowing. A tool is a function the model can choose to call.",
+     tasks:[
+       {x:"Learn what a tool definition (schema) is: name, description, inputs"},
+       {x:"Understand how the model 'decides' to call a tool and how results return"},
+       {x:"Build ONE real tool (e.g. fetch a product, or send a test email)"},
+       {x:"Wire it to your loop so the agent calls it on its own"},
+       {x:"Log the architecture in your Journal", k:"Journal"},
+     ],
+     res:[{t:"docs",l:"Tool use / function calling — official guide",u:"https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview"},{t:"must-read",l:"Anthropic: Writing effective tools for agents",u:"https://www.anthropic.com/engineering/writing-tools-for-agents"}],
+     deep:["MCP servers — packaging tools so any agent can use them","Parallel tool calls and orchestration","Tool error handling and what the model sees when a tool fails"],
+     xnote:"A <code>tool schema</code> tells the model: here's a function called <code>send_email</code>, it needs <code>to/subject/body</code>. The model returns 'call send_email with these args'; YOUR code runs the actual function. The model decides; your code acts."},
+    {t:"Memory & state: how an agent remembers", s:"~4 hrs · core",
+     why:"Without memory, an agent forgets everything between steps. State is how it carries context through a multi-step task — essential for your intake→strategy→content→send flow.",
+     tasks:[
+       {x:"Learn the difference between short-term (in-conversation) and stored memory"},
+       {x:"Understand how you pass state from one step to the next"},
+       {x:"Build a 2-step flow where step 2 uses what step 1 produced"},
+       {x:"Note where your MMC system will need to remember things"},
+     ],
+     res:[{t:"article",l:"Anthropic: effective context engineering for agents",u:"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"},{t:"docs",l:"Anthropic: context windows explained",u:"https://docs.anthropic.com/en/docs/build-with-claude/context-windows"}],
+     deep:["Context window limits and compaction strategies for long tasks","Persistent memory stores (databases) vs in-session state","Summarisation as a memory-compression technique"]},
+    {t:"Retrieval & RAG: giving agents your knowledge", s:"~4 hrs · concept + light build",
+     why:"RAG is how an agent uses YOUR documents (brand guides, client briefs) instead of just its training. The vocabulary alone makes you fluent with engineers.",
+     tasks:[
+       {x:"Learn what RAG is: retrieve relevant docs, feed them to the model"},
+       {x:"Understand embeddings + vector stores at a concept level (no math)"},
+       {x:"Know WHEN you need RAG vs just pasting context in"},
+       {x:"Engineer note: questions to ask a dev about a RAG setup"},
+     ],
+     res:[{t:"article",l:"Anthropic: Contextual Retrieval (RAG done well)",u:"https://www.anthropic.com/news/contextual-retrieval"},{t:"video",l:"What is RAG? — clear conceptual explainer",u:"https://www.youtube.com/watch?v=T-D1OfcDW1M"}],
+     deep:["Embeddings & vector databases (Pinecone, Chroma) in depth","Chunking strategies — how you split docs matters a lot","Hybrid search (keyword + semantic) for better retrieval"],
+     xnote:"RAG = before answering, the system searches your docs for the relevant bits and pastes them into the prompt. A <code>vector store</code> is just a search index that finds by meaning, not exact words."},
+    {t:"Single vs multi-agent: when to split the work", s:"~3 hrs · design judgment",
+     why:"Your MMC system (intake→strategy→content→send) is a multi-agent design question. Knowing when to use one agent vs several is senior-level architecture thinking.",
+     tasks:[
+       {x:"Learn the tradeoff: one capable agent vs specialised agents that hand off"},
+       {x:"Map your MMC flow: which steps are one agent, which are separate?"},
+       {x:"Learn what 'routing' and 'handoff' mean between agents"},
+       {x:"Sketch your MMC system's agent architecture on paper"},
+     ],
+     res:[{t:"must-read",l:"Anthropic: how we built our multi-agent research system",u:"https://www.anthropic.com/engineering/multi-agent-research-system"},{t:"resource",l:"Single vs multi-agent architectures (Anthropic hub)",u:"https://resources.anthropic.com/building-effective-ai-agents"}],
+     deep:["Orchestrator-worker patterns for complex tasks","Cost & latency tradeoffs of multi-agent (it's not free)","Agent communication protocols and handoff design"]},
+  ]
+},
+{
+  id:"p4", n:"Phase 04", t:"Build the MMC System", weeks:"Weeks 13–18",
+  goal:"The flagship. Everything converges into a real multi-agent system you'd actually run for MMC: client intake → strategy → content → send. Built on your existing Claude Code platform, powered with generation and real actions. This is your prototype, your portfolio centrepiece, and your MMC sales asset.",
+  proj:"MMC",
+  gate:{t:"Milestone gate", d:"A <b>working, multi-step agentic system for MMC</b> that takes a client intake and moves it through strategy → content → a real send/post action — that you built, can run live, and can fully explain at the architecture level."},
+  mods:[
+    {t:"Architect it: spec the whole system first", s:"~4 hrs · design", k:"MMC",
+     why:"Senior move: design before building. This spec is also exactly what you'd hand an engineer — so this module is engineer-fluency in action.",
+     tasks:[
+       {x:"Map the full flow: intake → strategy → content → send"},
+       {x:"For each stage: what's the input, the agent, the tools, the output?"},
+       {x:"Decide single vs multi-agent for each stage (from Phase 3)"},
+       {x:"Write the spec as a doc — your blueprint and your hand-off artifact"},
+       {x:"Engineer note: mark which pieces you'd build vs delegate"},
+     ],
+     res:[{t:"must-read",l:"Anthropic: Building Effective Agents (architecture patterns)",u:"https://www.anthropic.com/research/building-effective-agents"}],
+     deep:["System diagrams (Mermaid, draw.io) for communicating architecture","Sequence diagrams to map agent handoffs","Writing a technical spec a developer can build from"]},
+    {t:"Stage 1 — Client intake agent", s:"~5 hrs · build", k:"build",
+     why:"The front door: capture a new client's info and structure it for everything downstream.",
+     tasks:[
+       {x:"Build intake capture (form or conversational)"},
+       {x:"Structure the output as clean data the next stage can use"},
+       {x:"Store it (this is your memory/state from Phase 3 in action)"},
+       {x:"Test with a real or realistic client profile"},
+     ]},
+    {t:"Stage 2 — Strategy agent", s:"~6 hrs · build · your strength", k:"build",
+     why:"This is where YOUR expertise becomes the system's edge — funnel thinking encoded as an agent. The part an engineer literally cannot build without you.",
+     tasks:[
+       {x:"Encode your strategy framework as prompts/skills the agent uses"},
+       {x:"Feed it the intake data; have it produce a real strategy brief"},
+       {x:"Add your context files (brand voice, rules) via RAG or direct context"},
+       {x:"Review + refine until the output matches your own judgment"},
+     ]},
+    {t:"Stage 3 — Content generation agent", s:"~6 hrs · build", k:"build",
+     why:"The volume engine: turn strategy into actual content across channels.",
+     tasks:[
+       {x:"Build the agent that turns a strategy brief into content drafts"},
+       {x:"Wire in channel awareness (email vs social vs blog)"},
+       {x:"Add a quality gate: weak output flags for review, strong output proceeds"},
+       {x:"Run it end-to-end from a real strategy brief"},
+     ]},
+    {t:"Stage 4 — The send/post action (real tools)", s:"~6 hrs · build · the payoff", k:"crux",
+     why:"This is what makes it an AGENT, not a generator: it takes a real action in the world. The hardest and most impressive piece.",
+     tasks:[
+       {x:"Build a real tool: send via email API, or draft into Klaviyo/post"},
+       {x:"Add safety: human approval before anything goes live"},
+       {x:"Handle errors so one failure doesn't break the run"},
+       {x:"Execute one full pass: intake all the way to a real (test) send"},
+       {x:"Log the full system architecture in your Journal", k:"Journal"},
+     ],
+     res:[{t:"docs",l:"Klaviyo developer / API docs",u:"https://developers.klaviyo.com/en"},{t:"docs",l:"Tool use for taking real actions (official)",u:"https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview"}],
+     deep:["Idempotency — making sure an action doesn't fire twice","Human-in-the-loop approval patterns for high-stakes actions","Audit logs for everything an agent sends on your behalf"],
+     xnote:"The send tool is a function like <code>send_campaign(client, content)</code> that calls the email platform's API. The agent decides WHEN; your approval gate decides IF; the tool does the sending."},
+    {t:"Connect the stages into one system", s:"~5 hrs · integration", k:"MMC",
+     why:"Four agents become one system. This integration — the handoffs and routing from Phase 3 — is the 'seamless flow' from your own role definition.",
+     tasks:[
+       {x:"Wire the stages so output of each feeds the next"},
+       {x:"Add routing/handoff logic between agents"},
+       {x:"Build a simple way to watch the whole system run"},
+       {x:"Run 3 full clients through end-to-end"},
+       {x:"Connect it to your existing Claude Code platform"},
+     ]},
+    {t:"Harden it for real use", s:"~4 hrs · production craft",
+     why:"The gap between a demo and something you'd run for paying MMC clients: reliability, logging, guardrails.",
+     tasks:[
+       {x:"Add error handling + logging across all stages"},
+       {x:"Add guardrails (nothing sends without approval; no hallucinated facts)"},
+       {x:"Document the whole system in a repo README", k:"GitHub"},
+       {x:"Write the 'how to run it' guide for future-you"},
+     ],
+     res:[{t:"article",l:"Anthropic: building effective agents (guardrails section)",u:"https://www.anthropic.com/research/building-effective-agents"}],
+     deep:["Evaluations (evals) — systematically measuring if your agent works","Monitoring & observability in production","Deployment: getting your system off your laptop (hosting, scheduling)","Security & secrets management at production scale"]},
+  ]
+},
+{
+  id:"p5", n:"Phase 05", t:"Proof, Fluency & Positioning", weeks:"Weeks 19–20",
+  goal:"Convert the build into all three returns — public portfolio, a system running MMC, and peer-level engineer fluency. The capstone where everything woven through the curriculum comes together into a story that wins rooms and clients.",
+  proj:"MMC + Job Search",
+  gate:{t:"Final milestone", d:"You can say <b>'here's a multi-agent marketing system I architected and built'</b> — with a public repo, a live demo, fluent architecture-level explanation, AND the ability to <b>direct an engineer as a peer</b> on extending it. One build, three returns."},
+  mods:[
+    {t:"Package the portfolio", s:"~3 hrs · portfolio", k:"GitHub",
+     why:"The artifact is the differentiator. Make it legible to a non-technical hiring manager and a technical one at once.",
+     tasks:[
+       {x:"Clean up all repos: clear READMEs, no secrets/keys committed"},
+       {x:"Write a one-page case study: problem → architecture → build → result"},
+       {x:"Record a 3-min Loom demoing the MMC system running end-to-end"},
+     ]},
+    {t:"Engineer-fluency capstone", s:"~4 hrs · the synthesis", k:"capstone",
+     why:"The dedicated capstone you asked for. Everything from the woven 'engineer notes' comes together: prove you can direct a dev as a peer.",
+     tasks:[
+       {x:"Compile all your 'engineer notes' into one direction playbook"},
+       {x:"For your MMC system, write what you'd delegate + how you'd spec it"},
+       {x:"Practice: explain your architecture to a 'skeptical engineer' out loud"},
+       {x:"Prep answers: 'what would you hand to a dev and why?'"},
+       {x:"Self-test: can you defend every design choice you made?"},
+     ],
+     res:[{t:"must-read",l:"Anthropic engineering blog (how real systems are built)",u:"https://www.anthropic.com/engineering"}],
+     deep:["Reading a real codebase and asking the right questions","Estimating effort/scope so you can plan with a dev","Knowing what's genuinely hard vs trivial — calibrating your asks"]},
+    {t:"Interview & sales fluency drill", s:"~3 hrs · positioning",
+     why:"You'll be asked to explain your builds. Architecture-level fluency reads as more competent than someone who only knows syntax.",
+     tasks:[
+       {x:"Build a talking-points sheet from your Journal (concept→code for each)"},
+       {x:"Practice explaining the MMC system in 90 seconds"},
+       {x:"Prep: 'you used some no-code — do you really understand it?'"},
+       {x:"Rehearse your positioning line as the opener"},
+     ]},
+    {t:"Point it at the goal", s:"~3 hrs · activation", k:"MMC + Jobs",
+     why:"The same build feeds two outcomes: job-search differentiator AND MMC sales asset ('we build AI-powered marketing systems — here's one').",
+     tasks:[
+       {x:"Add the build/skill to LinkedIn + CV with concrete framing"},
+       {x:"Draft an MMC service line around AI-powered marketing systems"},
+       {x:"Identify 3 target roles/clients this specifically strengthens you for"},
+       {x:"Decide next skill: deeper code, RAG depth, SQL/data, or wider agents?"},
+     ]},
+  ]
+}
+];
+
+/* ============ STATE ============ */
+const KEY="me_path_v3";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+state.tasks=state.tasks||{};        // taskId -> bool
+state.journal=state.journal||[];    // {id,title,note,date}
+state.notes=state.notes||{};        // "pi-mi" -> string
+state.activePhase=state.activePhase||"p1";
+/* seed Module 1 as complete on first ever load (only if no progress exists yet) */
+if(!state.seeded){state.tasks["0-0-0"]=true;state.tasks["0-0-1"]=true;state.tasks["0-0-2"]=true;state.seeded=true;}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+
+/* unique task id */
+function tid(pi,mi,ti){return `${pi}-${mi}-${ti}`}
+
+/* ============ RENDER ============ */
+const rail=document.getElementById("rail");
+const main=document.getElementById("main");
+
+function phaseStats(pi){
+  let done=0,total=0,mDone=0,mTotal=PHASES[pi].mods.length;
+  PHASES[pi].mods.forEach((m,mi)=>{
+    let md=0;
+    m.tasks.forEach((t,ti)=>{total++;if(state.tasks[tid(pi,mi,ti)]){done++;md++}});
+    if(md===m.tasks.length)mDone++;
+  });
+  return {done,total,mDone,mTotal,pct: total? Math.round(done/total*100):0};
+}
+
+function renderRail(){
+  rail.innerHTML="";
+  PHASES.forEach((p,pi)=>{
+    const s=phaseStats(pi);
+    const b=document.createElement("button");
+    b.className="railbtn"+(state.activePhase===p.id?" on":"");
+    b.innerHTML=`<div class="pn">${p.n}</div><div class="pt">${p.t}</div>
+      <div class="pp">${p.weeks} · ${s.pct}%</div>
+      <div class="minibar"><i style="width:${s.pct}%"></i></div>`;
+    b.onclick=()=>{state.activePhase=p.id;save();renderRail();renderMain();
+      document.getElementById("phasewrap").scrollIntoView({behavior:"smooth",block:"start"})};
+    rail.appendChild(b);
+  });
+}
+
+function renderMain(){
+  main.innerHTML='<div id="phasewrap"></div>';
+  const wrap=document.getElementById("phasewrap");
+  PHASES.forEach((p,pi)=>{
+    const s=phaseStats(pi);
+    const sec=document.createElement("section");
+    sec.className="phase"+(state.activePhase===p.id?" show":"");
+    sec.id=p.id;
+    sec.innerHTML=`
+      <div class="phead"><span class="tag">${p.n} · ${p.weeks}</span><h2>${p.t}</h2></div>
+      <p class="pgoal">${p.goal} <span class="proj">spine · ${p.proj}</span></p>
+      <div class="gate"><div class="ic">◆</div><div><div class="gt">${p.gate.t}</div><div class="gd">${p.gate.d}</div></div></div>
+    `;
+    p.mods.forEach((m,mi)=>{
+      let md=0;m.tasks.forEach((t,ti)=>{if(state.tasks[tid(pi,mi,ti)])md++});
+      const mpct=Math.round(md/m.tasks.length*100);
+      const ringClass=md===m.tasks.length?"ring done":"ring";
+      const mod=document.createElement("div");
+      mod.className="mod";
+      let tasksHTML="";
+      m.tasks.forEach((t,ti)=>{
+        const id=tid(pi,mi,ti);const on=!!state.tasks[id];
+        tasksHTML+=`<div class="task">
+          <input type="checkbox" class="cb" data-id="${id}" ${on?"checked":""}/>
+          <span class="tlabel ${on?"done":""}">${t.x}${t.k?`<span class="tk">${t.k}</span>`:""}</span>
+        </div>`;
+        if(t.note){tasksHTML+=`<div class="tnote"><span class="tnh">Saved answer</span>${esc(t.note)}</div>`}
+      });
+      mod.innerHTML=`
+        <div class="mhead">
+          <span class="mnum">${String(mi+1).padStart(2,"0")}</span>
+          <div class="mtitle"><div class="mt">${m.t}</div><div class="ms">${m.s}</div></div>
+          <div class="mright">
+            <span class="mcount">${md}/${m.tasks.length}</span>
+            <div class="${ringClass}" style="--p:${mpct}"></div>
+            <span class="chev">▶</span>
+          </div>
+        </div>
+        <div class="mbody">
+          <div class="mwhy">${m.why}</div>
+          ${tasksHTML}
+          ${m.xnote?`<div class="xnote"><span class="xh">In code, this is…</span>${m.xnote}</div>`:""}
+          ${m.res&&m.res.length?`<div class="res"><span class="rh">Starting-point resources</span>${m.res.map(r=>`<a href="${r.u}" target="_blank" rel="noopener"><span class="rtype">${r.t}</span>${r.l}</a>`).join("")}</div>`:""}
+          ${m.deep&&m.deep.length?`<div class="deep"><span class="dh">↳ Deeper in the rabbit hole — beyond this project, worth knowing eventually</span><ul>${m.deep.map(d=>`<li>${d}</li>`).join("")}</ul></div>`:""}
+          <div class="mynotes"><span class="mnh">My notes</span><textarea class="mynotes-ta" data-note="${pi}-${mi}" placeholder="Your own notes for this module — what clicked, what to revisit, links you found, questions for later…">${esc(state.notes[pi+"-"+mi]||"")}</textarea></div>
+        </div>`;
+      mod.querySelector(".mhead").onclick=(e)=>{if(e.target.classList.contains("cb"))return;mod.classList.toggle("open")};
+      mod.querySelectorAll(".cb").forEach(cb=>{
+        cb.onclick=(e)=>{e.stopPropagation();state.tasks[cb.dataset.id]=cb.checked;save();renderAll(true)};
+      });
+      const ta=mod.querySelector(".mynotes-ta");
+      if(ta){
+        ta.addEventListener("click",e=>e.stopPropagation());
+        ta.addEventListener("input",()=>{state.notes[ta.dataset.note]=ta.value;save();});
+      }
+      sec.appendChild(mod);
+    });
+    wrap.appendChild(sec);
+  });
+}
+
+function renderTop(){
+  let done=0,total=0,mDone=0,mTotal=0,phDone=0;
+  PHASES.forEach((p,pi)=>{
+    const s=phaseStats(pi);done+=s.done;total+=s.total;mDone+=s.mDone;mTotal+=s.mTotal;
+    if(s.done===s.total&&s.total>0)phDone++;
+  });
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById("bigpct").innerHTML=pct+'<span>%</span>';
+  document.getElementById("bigbar").style.width=pct+"%";
+  document.getElementById("tdone").textContent=done;
+  document.getElementById("ttotal").textContent=total;
+  document.getElementById("mdone").textContent=mDone;
+  document.getElementById("mtotal").textContent=mTotal;
+  document.getElementById("phdone").textContent=phDone;
+  document.getElementById("phtotal").textContent=PHASES.length;
+}
+
+/* keep open modules open across re-render */
+function renderAll(preserveOpen){
+  const openIds=preserveOpen?[...document.querySelectorAll(".mod.open")].map(m=>{
+    return m.querySelector(".mt").textContent;
+  }):[];
+  renderRail();renderMain();renderTop();
+  if(preserveOpen){
+    document.querySelectorAll(".mod").forEach(m=>{
+      if(openIds.includes(m.querySelector(".mt").textContent))m.classList.add("open");
+    });
+  }
+}
+
+/* ============ JOURNAL ============ */
+const jlist=document.getElementById("jlist");
+function renderJournal(){
+  jlist.innerHTML="";
+  if(!state.journal.length){jlist.innerHTML='<div class="jempty">No entries yet. Your first build goes here — log what you made and what it is underneath.</div>';return}
+  [...state.journal].reverse().forEach(e=>{
+    const d=document.createElement("div");
+    d.className="jentry";
+    d.innerHTML=`<button class="jdel" data-id="${e.id}">delete</button>
+      <div class="jt">${esc(e.title)}</div>
+      <div class="jx">${esc(e.note)}</div>
+      <div class="jmeta">${e.date}</div>`;
+    d.querySelector(".jdel").onclick=()=>{state.journal=state.journal.filter(x=>x.id!==e.id);save();renderJournal()};
+    jlist.appendChild(d);
+  });
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+document.getElementById("j-add").onclick=()=>{
+  const t=document.getElementById("j-title").value.trim();
+  const n=document.getElementById("j-note").value.trim();
+  if(!t||!n){return}
+  state.journal.push({id:Date.now(),title:t,note:n,date:new Date().toLocaleDateString("en-CA",{year:"numeric",month:"short",day:"numeric"})});
+  save();document.getElementById("j-title").value="";document.getElementById("j-note").value="";renderJournal();
+};
+
+/* ============ CONTROLS ============ */
+document.getElementById("reset").onclick=()=>{
+  if(confirm("Reset all progress and journal entries? This can't be undone.")){
+    state={tasks:{},journal:[],notes:{},activePhase:"p0",seeded:true};save();renderAll();renderJournal();
+  }
+};
+document.getElementById("export").onclick=()=>{
+  let out="MARKETING ENGINEER PATH — PROGRESS EXPORT\n"+new Date().toLocaleString()+"\n\n";
+  PHASES.forEach((p,pi)=>{
+    const s=phaseStats(pi);
+    out+=`\n=== ${p.n}: ${p.t} (${s.pct}%) ===\n`;
+    p.mods.forEach((m,mi)=>{
+      out+=`\n  ${m.t}\n`;
+      m.tasks.forEach((t,ti)=>{
+        out+=`    [${state.tasks[tid(pi,mi,ti)]?"x":" "}] ${t.x}\n`;
+        if(t.note){out+=t.note.split("\n").map(l=>"        "+l).join("\n")+"\n"}
+      });
+    });
+  });
+  out+="\n\n=== TRANSLATION JOURNAL ===\n";
+  state.journal.forEach(e=>{out+=`\n• ${e.title} (${e.date})\n  ${e.note}\n`});
+  out+="\n\n=== MY MODULE NOTES ===\n";
+  PHASES.forEach((p,pi)=>p.mods.forEach((m,mi)=>{
+    const nt=state.notes[pi+"-"+mi];
+    if(nt&&nt.trim()){out+=`\n• ${p.n} — ${m.t}\n  ${nt}\n`}
+  }));
+  const blob=new Blob([out],{type:"text/plain"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="marketing-engineer-progress.txt";a.click();
+};
+
+/* snapshot = full JSON state, for moving between machines */
+document.getElementById("snapshot").onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  const d=new Date().toISOString().slice(0,10);
+  a.download=`me-path-snapshot-${d}.json`;a.click();
+};
+document.getElementById("loadsnap").onclick=()=>document.getElementById("snapfile").click();
+document.getElementById("snapfile").onchange=(e)=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const loaded=JSON.parse(r.result);
+      if(!loaded.tasks){throw new Error("not a valid snapshot")}
+      if(!confirm("Load this snapshot? It replaces your current progress in this browser.")){return}
+      state=loaded;
+      state.tasks=state.tasks||{};state.journal=state.journal||[];state.notes=state.notes||{};
+      state.activePhase=state.activePhase||"p0";state.seeded=true;
+      save();renderAll();renderJournal();
+      alert("Snapshot loaded.");
+    }catch(err){alert("Couldn't read that file — make sure it's a snapshot .json saved from this tracker.")}
+  };
+  r.readAsText(f);
+  e.target.value="";
+};
+
+/* ============ INIT ============ */
+renderAll();renderJournal();
+</script>
+</body>
+</html>
